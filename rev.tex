@@ -1,0 +1,108 @@
+string ConvertObjectToLine(clsBankClient clientDate, string seprator = "#//#")
+{
+    string ClientRecord = "";
+    
+    ClientRecord += clientDate.fname + seprator;
+    ClientRecord += clientDate.lname + seprator;
+    ClientRecord += clientDate.email + seprator;
+    ClientRecord += clientDate.phone;
+    
+    return ClientRecord;
+}
+
+
+if the date like this :
+_______________________
+fname : wesam
+lname : aldeen
+email : koko@gmail.com
+phone : 0924300246
+___________________________
+will be like this :
+___________________
+wesam#//#aldeen#//#koko@gmail.com#//#0924300246
+______________________________________________________
+
+void SaveDateToFile(vector <clsBankClient> vClient)
+{
+    fstream myfile;
+    
+    myfile.open("client.txt", ios::out)
+    string line;
+    
+    if(myfile.is_open())
+    {
+        for(clsBankClient &C : vClient)
+        {
+            line = ConvertObjectToLine(C);
+            myfile << line << endl;
+        }
+            myfile.close();
+            }
+}
+______________________________________________________
+clsBankClient ConvertLineToObject(string line)
+{
+    clsBankClient clientObject;
+    vector vClient = SplitToVector(line, seprator);
+    
+    return clsBankClient(enMode::update, vClient[0], vClient[1], vClient[2], vClient[3], stod(vClient[4]));
+}
+______________________________________________________
+
+vector<clsBankClient> LoadDateFromFileToVector()
+{
+    vector<clsBankClient> vClients;
+    fstream myfile;
+    myfile.open("clients.txt", ios::in);
+
+    if(myfile.is_open())
+    {
+        string line;
+        while(getline(myfile, line))
+        {
+            clsBankClient Client = ConvertLineToObject(line);
+            vClient.push_back(Client);
+        }
+        myfile.close();
+    }
+    return vClient;
+}
+______________________________________________________
+
+
+01505867302
+555-24-4513263
+
+555-110077306
+مازن الشيخ مختار حميدة
+P10613969
+28-Desmber-1998
+_________________________
+555-110077908
+مهند
+الشيخ مختار حميدة
+115-7322873-9
+6-سبتمبر-2002
+__________________
+ريناد
+الشيخ مختار حميدة
+555-110077577
+P09857303
+2-6-1993
+__________________
+ريان
+الشيخ مختار حميدة
+555-110077807
+P11660323
+13-10-1995
+_________________________
+وصال
+عبدالرحمن محمد خير
+555-110077494
+23-يوليو-1973
+__________________________
+الشيخ
+555-110078007
+11658674242
+1-1-1963
